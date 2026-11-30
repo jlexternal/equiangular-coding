@@ -10,7 +10,7 @@ I often have random memories, usually vague, that pop into mind, and usually I l
 > - **As a loss:** one term holds the overlap $\rho$ at a target, and one pushes the angles to be equal. In a toy model it lands on the predicted angles (60.0° and 69.3°).
 > - **The memories:** it's the same geometry as Mariner 9's Hadamard code for pictures of Mars, and Voyager's Golay code, which leads to the Leech lattice and Viazovska's sphere-packing results.
 
-This one is a note I wrote a long time ago:
+This one is a note I wrote a long time ago (during my PhD/postdoc) while working on a way to force a recurrent neural network to create latent representations of 2 observation channels coming from a single process:
 
 <p align="center"><img src="figures/original_note.png" width="760" alt="Original note: a subspace cosine similarity of 0 is impossible if all dimensions are accounted for; any eigenvector of the 2nd subspace would have to be equiangular from all basis vectors of the 1st, at acos(sqrt(N)/N)"></p>
 <p align="center"><em>The original note. Past me already suspected Grassmann frames or Stiefel manifolds were involved. This post works out whether that hunch was right.</em></p>
