@@ -1,6 +1,6 @@
 # memories about neural representations, coding, space probes and spheres
 
-I often have random memories, usually vague, that pop into mind, and usually I let them go. This time I wanted to bring one back to the forefront. I guess it's something like refiring your muscles after a long hiatus: a way to keep my mind fresh on the things I used to really obsess over.
+I often have random memories, usually vague, that pop into mind, and usually I let them go. This time I wanted to bring one back to the forefront. I guess it's something like refiring your muscles after a long hiatus: a way to keep my mind fresh on the things I used to really obsess over. I used AI here to fill in some knowledge gaps about some maths I wasn't as familiar with. Feel free to destroy me if I made any mistakes!
 _Status: The current form of the doc is an initial brain dump. I may edit to clarify things even more later._
 
 > **TL;DR**
