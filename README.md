@@ -22,7 +22,7 @@ The question behind it: how far apart can two channels' coding axes be in a shar
 
 During my physics bachelor's, the rocket equation sent me off on a tangent nobody had assigned: once a probe is out there, how does it actually talk back to Earth? Following that curiosity, I learned that Mariner 9 sent its pictures of Mars home using a code built from Hadamard matrices, and that Voyager used the Golay code at Jupiter and Saturn. Later, Maryna Viazovska's Fields Medal for her work on sphere packing was in the news. The 24-dimensional case of that work runs through the very same Golay code.
 
-I never expected any of it to matter for my own research. But during my PhD and postdoc, while working out how an RNN's hidden layer should encode two related input channels, the same geometry came back: equiangular vectors, Hadamard matrices, packings of lines. This post is that old note, cleaned up. The [last section](#6-related-ideas-codes-packings-and-sparse-coding) closes the loop.
+I never expected any of it to matter for my own research, but the RNN problem in that note turned out to need the same geometry: equiangular vectors, Hadamard matrices, packings of lines. This post is that old note, cleaned up. The [last section](#6-related-ideas-codes-packings-and-sparse-coding) closes the loop.
 
 ---
 
@@ -72,7 +72,7 @@ $$
 \theta^\star = \arccos\sqrt{\rho / k}.
 $$
 
-<p align="center"><img src="figures/angle_vs_k.png" width="640"></p>
+<p align="center"><img src="figures/angle_vs_k.png" width="640" alt="Largest achievable angle to every B axis, arccos(sqrt(rho/k)), against k for rho = 1, 0.5 and 0.25"></p>
 
 $\rho$ is the "not orthogonal" knob. At $\rho = 0$ the axis is orthogonal to B, every angle is 90°, and equiangularity stops meaning anything.
 
@@ -121,7 +121,7 @@ A single equiangular vector exists for every $k$. The trouble starts when **seve
 - For **$k = 1, 2$ or a multiple of 4**, a full basis can be unbiased with B's, at least wherever Hadamard matrices are known. Their existence for *every* multiple of 4 is a famous open conjecture.
 - Over the **complex numbers** the Fourier matrix always works, so the obstruction disappears.
 
-So with multiple A axes and $k = 3$, some A axis is forced closer than 54.7° to some B axis.
+So with two A axes and $k = 3$, some A axis is forced closer than 54.7° to some B axis. The best you can do is $\cos = 2/3$, about 48.2°, for example with $(2, 2, -1)/3$ and $(2, -1, 2)/3$.
 
 This links to a well-studied area. A **Grassmannian frame** is a set of unit vectors whose worst pairwise overlap (the *coherence*) is as small as possible; the **Welch bound** gives the lower limit on coherence. In sparse coding, a union of two orthonormal bases always has coherence $\ge 1/\sqrt{k}$, with equality exactly for mutually unbiased bases. That low coherence is what guarantees sparse codes in the combined dictionary are unique and recoverable. The same objects appear as codebooks in MIMO communications.
 
@@ -155,7 +155,7 @@ As a stand-in for the RNN's hidden layer, A and B are linear read-ins of the **s
 | 1.0 | 0.997 | 99.9% | 60.0°, 59.9°, 60.1°, 60.2° | 60.0° |
 | 0.5 | 0.499 | 99.9% | 69.3°, 69.2°, 69.3°, 69.4° | 69.3° |
 
-<p align="center"><img src="figures/training.png" width="760"></p>
+<p align="center"><img src="figures/training.png" width="760" alt="Angles from A's axis to each of B's 4 axes during training, converging to 60.0 degrees (rho = 1) and 69.3 degrees (rho = 0.5)"></p>
 
 ---
 
@@ -186,7 +186,7 @@ Write each codeword as a $\pm 1$ vector divided by $\sqrt{32}$. Then:
 - any two codewords are either **orthogonal** or **exact opposites**: a Hamming distance of at least 16 out of 32 is the same as a cosine of at most 0;
 - every codeword sits at $|\cos| = 1/\sqrt{32}$ to every standard basis vector, which is **exactly the equiangular vector** from section 1. The all-ones row is the $(1, \dots, 1)/\sqrt{N}$ vector from my original note.
 
-So the mutually unbiased bases of section 3 are literally the codebook that carried pictures of Mars home. The parity argument about when Hadamard matrices can exist is also why the code length is a power of 2.
+So the mutually unbiased bases of section 3 are literally the codebook that carried pictures of Mars home. The parity argument from section 3 is why the length has to be a multiple of 4. It is a power of 2 because the code is linear: it is built with Sylvester's doubling construction, which repeatedly doubles a Hadamard matrix $H$ by arranging $H$, $H$, $H$ and $-H$ in a $2 \times 2$ block pattern, starting from $H = [1]$.
 
 ### Codes are sphere packings
 
@@ -196,7 +196,7 @@ Minimizing the worst $|\cos|$ between unit vectors, as in sections 1–4, is a p
 
 ### Voyager, the Golay code and Viazovska
 
-Voyager encoded its Jupiter and Saturn images with the Golay code before switching to Reed–Solomon codes. The extended $[24, 12, 8]$ Golay code is the starting point for building the **Leech lattice**. Building on Viazovska's 2016 solution in dimension 8 (where the $E_8$ lattice can be built the same way from the $[8, 4]$ Hamming code), Cohn, Kumar, Miller, Radchenko and Viazovska proved that the Leech lattice is the densest sphere packing in 24 dimensions.
+Voyager encoded its Jupiter and Saturn images with the Golay code before switching to Reed–Solomon codes. The extended $[24, 12, 8]$ Golay code is the starting point for building the **Leech lattice**. Building on Viazovska's 2016 solution in dimension 8 (where the $E_8$ lattice can be built the same way from the $[8, 4, 4]$ extended Hamming code), Cohn, Kumar, Miller, Radchenko and Viazovska proved that the Leech lattice is the densest sphere packing in 24 dimensions.
 
 ### Sparse coding uses the same geometry
 
@@ -247,4 +247,3 @@ The code (`*.py`) is released under the [MIT License](LICENSE). The text of this
 - Viazovska, M. S. (2017). The sphere packing problem in dimension 8. *Annals of Mathematics* 185(3).
 - Cohn, H., Kumar, A., Miller, S. D., Radchenko, D. & Viazovska, M. S. (2017). The sphere packing problem in dimension 24. *Annals of Mathematics* 185(3), 1017–1033.
 - Lezcano-Casado, M. & Martínez-Rubio, D. (2019). Cheap orthogonal constraints in neural networks. *ICML*.
-# equiangular-coding
