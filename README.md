@@ -212,6 +212,23 @@ Sparse coding (representing a signal with a few elements of a dictionary) relies
 There is one deliberate difference. Codes and packings want *maximal* separation. The loss here stops short of that, holding the overlap $\rho > 0$ because A and B come from the same process. It is closer to designing a code for two correlated sources than to a pure packing problem.
 
 ---
+## Postscript: Plato's Key
+ 
+While I was writing this up, Hazy Research published [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) (Cheng, Liu, Yau & Ré, 2026). It tests the Platonic Representation Hypothesis, the idea that separately trained networks converge on a shared representation of the world, by asking whether two LLMs' hidden states are not just *similar* but *interchangeable*. For factual recall, largely yes. They take one model's internal "key" for a subject (e.g. *France*), map it into another model with a shift, an orthogonal rotation and a single global scale, all fitted in closed form, and the receiving model often produces the right answer.
+ 
+None of this post's vocabulary appears there, but the geometry is the same, seen from the other side.
+ 
+**The same SVD, used the other way round.** Their rotation is orthogonal Procrustes: take the SVD $U\Sigma V^\top$ of the cross-covariance between the two models' keys and set $R = UV^\top$. Section 2 took the same kind of SVD and read off $\Sigma$, the principal angles, which say *how far apart* two frames are. Procrustes keeps $U$ and $V$ instead, which give *the rotation that brings them back together*. $R$ is itself a point on a Stiefel manifold.
+ 
+**Similar geometry is not the same as usable geometry.** They find that a standard representational-similarity measure picks the wrong layers: layers chosen for similarity transfer far worse than layers chosen by transfer itself. That is section 2's point at a much larger scale. A measure that ignores the basis (principal angles, or nearest-neighbour overlap) cannot see how the code is laid out in the coordinates the next layer actually reads.
+ 
+**A rotation can undo the equiangular scrambling.** If A's axes and B's axes span the same subspace, the equiangular (mutually unbiased) arrangement is just a rotation of B's basis. A reader that sees paired examples can learn that rotation with Procrustes and undo it exactly. So the loss in section 4 separates A from B *in the readout axes*, not *in information*. That is what I wanted, since two channels from the same process should keep their shared structure. But it is worth stating plainly: equiangular separation protects against a fixed, axis-aligned reader, not against one that can rotate.
+ 
+**Their map preserves every quantity in this post.** A shift, a rotation and one uniform scale leave all cosines unchanged, so $\rho$, the IPR term and any equiangular structure would carry across such a map intact. They also report that a few hundred top principal components carry most of what transfers, which echoes the section 5 advice to choose $k$ within the effective rank.
+ 
+**An experiment it suggests.** My two channels come from one generative process, just as their two models learned from one world. Their test can be run on the RNN directly: fit a Procrustes rotation from A's hidden states to B's on paired inputs, then check whether B's readout can decode the rotated A states, with and without the equiangular loss. If the loss works as intended, transfer should be low without the rotation (the axes are scrambled) and high with it (the shared information survives).
+
+---
 
 ## Reproduce
 
@@ -247,3 +264,4 @@ The code (`*.py`) is released under the [MIT License](LICENSE). The text of this
 - Viazovska, M. S. (2017). The sphere packing problem in dimension 8. *Annals of Mathematics* 185(3).
 - Cohn, H., Kumar, A., Miller, S. D., Radchenko, D. & Viazovska, M. S. (2017). The sphere packing problem in dimension 24. *Annals of Mathematics* 185(3), 1017–1033.
 - Lezcano-Casado, M. & Martínez-Rubio, D. (2019). Cheap orthogonal constraints in neural networks. *ICML*.
+- Cheng, V., Liu, J., Yau, M. & Ré, C. (2026). Plato's Key. *Hazy Research blog*. https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key
