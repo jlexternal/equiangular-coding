@@ -1,13 +1,13 @@
 # memories about neural representations, coding, space probes and spheres
 
-### As far apart as possible, but not orthogonal: equiangular coding axes in an RNN's hidden layer
-
 I often have random memories, usually vague, that pop into mind, and usually I let them go. This time I wanted to bring one back to the forefront. I guess it's something like refiring your muscles after a long hiatus: a way to keep my mind fresh on the things I used to really obsess over.
 
 This one is a note I wrote a long time ago:
 
 <p align="center"><img src="figures/original_note.png" width="760" alt="Original note: a subspace cosine similarity of 0 is impossible if all dimensions are accounted for; any eigenvector of the 2nd subspace would have to be equiangular from all basis vectors of the 1st, at acos(sqrt(N)/N)"></p>
 <p align="center"><em>The original note. Past me already suspected Grassmann frames or Stiefel manifolds were involved. This post works out whether that hunch was right.</em></p>
+
+### As far apart as possible, but not orthogonal: equiangular coding axes in an RNN's hidden layer
 
 The question behind it: how far apart can two channels' coding axes be in a shared hidden space when they come from the same underlying process? And how can you turn that into a training loss?
 
