@@ -2,6 +2,14 @@
 
 I often have random memories, usually vague, that pop into mind, and usually I let them go. This time I wanted to bring one back to the forefront. I guess it's something like refiring your muscles after a long hiatus: a way to keep my mind fresh on the things I used to really obsess over.
 
+> **TL;DR**
+>
+> - **The question:** in an RNN's hidden layer, how far can channel A's coding axis be from *every one* of channel B's principal axes, if it has to stay (at least partly) inside B's subspace because both channels come from the same process?
+> - **The answer:** the best it can do is be *equiangular*, at the same angle from every B axis: $\arccos\sqrt{\rho/k}$, where $k$ is the number of B axes and $\rho$ is how much of A's axis lies in B's subspace. With $\rho = 1$ this is my old note's $\arccos(1/\sqrt{N})$, with $N = k$.
+> - **Why it's subtle:** principal angles can't see this, because they ignore how axes are rotated *inside* a shared subspace (Grassmannian vs. Stiefel manifold). Making *several* axes equiangular at once needs Hadamard matrices, which can only exist for $k = 1, 2$ or multiples of 4.
+> - **As a loss:** one term holds the overlap $\rho$ at a target, and one pushes the angles to be equal. In a toy model it lands on the predicted angles (60.0° and 69.3°).
+> - **The memories:** it's the same geometry as Mariner 9's Hadamard code for pictures of Mars, and Voyager's Golay code, which leads to the Leech lattice and Viazovska's sphere-packing results.
+
 This one is a note I wrote a long time ago:
 
 <p align="center"><img src="figures/original_note.png" width="760" alt="Original note: a subspace cosine similarity of 0 is impossible if all dimensions are accounted for; any eigenvector of the 2nd subspace would have to be equiangular from all basis vectors of the 1st, at acos(sqrt(N)/N)"></p>
