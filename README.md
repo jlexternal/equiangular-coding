@@ -123,7 +123,7 @@ This links to a well-studied area. A **Grassmannian frame** is a set of unit vec
 Let $a$ be A's top principal axis, $Q_B$ B's top-$k$ principal axes, and $c = Q_B^\top a$. The loss separates the two geometric quantities so each can be controlled independently:
 
 $$
-\mathcal{L} \;=\; w_c\Big(1 - \tfrac{\lambda_1^A}{\operatorname{tr}\Sigma_A}\Big)
+\mathcal{L} \;=\; w_c\Big(1 - \tfrac{\lambda_1^A}{\mathrm{tr}\Sigma_A}\Big)
 \;+\; w_o\,(\rho - \rho^\star)^2
 \;+\; w_s\,\frac{k\cdot\mathrm{IPR} - 1}{k-1},
 \qquad
